@@ -1,0 +1,24 @@
+# Dependensi & hasil build
+node_modules
+dist
+*.tsbuildinfo
+
+# Rahasia: API key ada di sini, JANGAN pernah diunggah
+.env
+.env.*
+!.env.example
+*.local
+
+# Log
+*.log
+npm-debug.log*
+
+# Editor & sistem operasi
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Pengaturan lokal Claude Code
+.claude/settings.local.json

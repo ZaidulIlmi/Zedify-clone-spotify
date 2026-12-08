@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Kertas, tinta, dan satu aksen oranye bata */
+  --color-paper: #efe8da;
+  --color-paper-2: #e6ddcb;
+  --color-paper-3: #d6cab3;
+  --color-ink: #1b1815;
+  --color-ink-2: #2b2621;
+  --color-muted: #6f665a;
+  --color-rust: #df4a1f;
+  --color-rust-2: #b93a14;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+  overscroll-behavior: none;
+  /* Tekstur kertas halus */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-rust);
+  color: var(--color-paper);
+}
+
+/* Di dalam layer base supaya bisa ditimpa utility (mis. input pencarian). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-rust);
+    outline-offset: 2px;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(27 24 21 / 0.25) transparent;
+}
+
+.font-display {
+  font-optical-sizing: auto;
+}
+
+/* Piringan hitam: alur melingkar, berputar 33⅓ rpm */
+.vinyl-disc {
+  background:
+    radial-gradient(circle, transparent 0 30%, rgb(0 0 0 / 0.35) 30.5% 31.5%, transparent 32%),
+    repeating-radial-gradient(circle, #141210 0 1.5px, #221e1a 1.5px 2.6px);
+  animation: spin 1.8s linear infinite;
+}
+
+/* Piringan mini pengganti titik huruf "i" di logo Zedify */
+.logo-dot {
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle, var(--color-paper) 0 10%, var(--color-rust) 11% 36%, transparent 37%),
+    conic-gradient(#1b1815 0 18%, #6b625a 24%, #1b1815 30% 68%, #6b625a 74%, #1b1815 80%);
+  animation: spin 2.4s linear infinite;
+  animation-play-state: paused;
+}
+.logo-dot[data-playing] {
+  animation-play-state: running;
+}
+
+/* Kilau cahaya yang diam di atas piringan */
+.vinyl-sheen {
+  background: conic-gradient(
+    from 40deg,
+    transparent 0 12%,
+    rgb(255 255 255 / 0.1) 17%,
+    transparent 24% 62%,
+    rgb(255 255 255 / 0.07) 68%,
+    transparent 75%
+  );
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
